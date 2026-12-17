@@ -1,0 +1,204 @@
+{
+  "business": {
+    "name": "FEB HAVEN PATISSERIE",
+    "slogan": "DON'T WAIT, CREATE",
+    "tagline": "Handcrafted cupcakes, golden crunchy chin chin, and artisanal baked treats made fresh in Abidjan.",
+    "city": "Abidjan, Côte d’Ivoire",
+    "currency": "XOF",
+    "currencyLabel": "FCFA",
+    "whatsappNumber": "+225 01 60 24 44 81",
+    "phoneNumber": "+225 01 60 24 44 81",
+    "email": "",
+    "instagramUrl": "",
+    "tiktokUrl": "",
+    "heroTitle": "Artisanal Cupcakes & Golden Chin Chin, Crafted Fresh in Abidjan",
+    "heroSubtitle": "Discover freshly baked treats, honest prices in CFA francs, and effortless ordering directly through WhatsApp.",
+    "heroImage": "/images/hero-patisserie.jpg"
+  },
+  "about": {
+    "heading": "Baked with Warmth, Precision, and Passion",
+    "story": "FEB HAVEN PATISSERIE is an Abidjan-based baking and food craft kitchen built on a simple belief: DON'T WAIT, CREATE. Every batch of our pillowy cupcakes and crisp, golden chin chin is prepared fresh with carefully selected ingredients, balanced flavours, and attention to detail.",
+    "offerSummary": "From everyday sweet cravings and office snacking jars to bespoke sharing boxes for family gatherings and events across Abidjan, we bring approachable luxury to pastries and local favourites—without the wait.",
+    "commitment": "We are committed to consistent freshness, transparent pricing in CFA francs (XOF), clean packaging, and personal customer service directly on WhatsApp.",
+    "image": "/images/about-kitchen.jpg",
+    "highlights": [
+      {
+        "title": "Freshly Made in Small Batches",
+        "text": "Prepared in small runs so every cupcake sponge stays tender and every chin chin bite delivers a satisfying crunch."
+      },
+      {
+        "title": "Clear Prices in CFA Francs",
+        "text": "Browse photos, pack sizes, and upfront XOF pricing anytime without having to ask for a price list."
+      },
+      {
+        "title": "Direct WhatsApp Ordering",
+        "text": "Tap once on any item to open WhatsApp with your selection pre-filled—confirm availability and delivery in seconds."
+      }
+    ]
+  },
+  "delivery": {
+    "statusNote": "Final delivery areas, fees, order lead times, and operating hours are confirmed with the owner on WhatsApp prior to launch.",
+    "areas": "Abidjan (delivery zones to be confirmed with the business owner)",
+    "fees": "Confirmed directly on WhatsApp based on your Abidjan location (no unconfirmed fixed fees published)",
+    "leadTime": "Confirmed on WhatsApp depending on batch schedule and pack size",
+    "hours": "To be confirmed by the owner before launch",
+    "collection": "Pickup / collection arrangements are shared directly on WhatsApp upon order confirmation"
+  },
+  "offersConfig": {
+    "enabled": true,
+    "sectionTitle": "Special Offers & Tasting Bundles",
+    "sectionSubtitle": "Curated combos and seasonal treats—available for a limited time via WhatsApp."
+  },
+  "offers": [
+    {
+      "id": "offer-tasting-duo",
+      "title": "The Haven Tasting Duo",
+      "badge": "Bundle Offer",
+      "description": "6 Madagascar Vanilla Gold Cupcakes paired with a 500g glass jar of Classic Golden Chin Chin—ideal for weekend hosting or gifting.",
+      "price": 7500,
+      "originalPrice": 8500,
+      "validity": "Available while current batch lasts",
+      "image": "/images/hero-patisserie.jpg",
+      "visible": true
+    },
+    {
+      "id": "offer-office-crunch",
+      "title": "Office & Family Chin Chin Trio",
+      "badge": "Popular Pack",
+      "description": "Three 250g resealable pouches (Classic Golden & Spiced Nutmeg-Cinnamon) prepared fresh for sharing.",
+      "price": 4500,
+      "originalPrice": 5200,
+      "validity": "Order 24 hours ahead on WhatsApp",
+      "image": "/images/chinchin-spiced.jpg",
+      "visible": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "cupcakes",
+      "name": "Cupcakes",
+      "description": "Soft, flavourful sponges topped with silky buttercream swirls and artisanal finishes.",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "chin-chin",
+      "name": "Chin Chin",
+      "description": "Crisp, lightly sweetened golden pastry bites fried to an airy crunch in classic and spiced varieties.",
+      "visible": true,
+      "order": 2
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-vanilla-gold-cupcakes",
+      "categoryId": "cupcakes",
+      "name": "Madagascar Vanilla & Gold Cupcakes",
+      "description": "Tender vanilla bean sponge crowned with whipped cream buttercream and delicate edible gold leaf accents.",
+      "image": "/images/cupcake-vanilla-gold.jpg",
+      "featured": true,
+      "visible": true,
+      "options": [
+        {
+          "label": "Box of 6",
+          "price": 5000
+        },
+        {
+          "label": "Box of 12",
+          "price": 9500
+        },
+        {
+          "label": "Event Box of 24",
+          "price": 18000
+        }
+      ]
+    },
+    {
+      "id": "prod-chocolate-espresso-cupcakes",
+      "categoryId": "cupcakes",
+      "name": "Dark Chocolate Espresso Cupcakes",
+      "description": "Rich cocoa sponge infused with a hint of roasted coffee, finished with velvety chocolate ganache swirls.",
+      "image": "/images/cupcake-chocolate-espresso.jpg",
+      "featured": true,
+      "visible": true,
+      "options": [
+        {
+          "label": "Box of 6",
+          "price": 5500
+        },
+        {
+          "label": "Box of 12",
+          "price": 10500
+        }
+      ]
+    },
+    {
+      "id": "prod-velvet-caramel-cupcakes",
+      "categoryId": "cupcakes",
+      "name": "Red Velvet & Salted Caramel Assortment",
+      "description": "A balanced pairing of velvety crimson sponge with cream cheese frosting and golden caramel drizzle.",
+      "image": "/images/cupcake-caramel-velvet.jpg",
+      "featured": false,
+      "visible": true,
+      "options": [
+        {
+          "label": "Box of 6",
+          "price": 6000
+        },
+        {
+          "label": "Box of 12",
+          "price": 11500
+        }
+      ]
+    },
+    {
+      "id": "prod-classic-chinchin",
+      "categoryId": "chin-chin",
+      "name": "Classic Golden Crunchy Chin Chin",
+      "description": "Our signature golden-brown pastry bites—rich, buttery, lightly sweet, and irresistibly crisp to the last bite.",
+      "image": "/images/chinchin-classic.jpg",
+      "featured": true,
+      "visible": true,
+      "options": [
+        {
+          "label": "250g Pouch",
+          "price": 1500
+        },
+        {
+          "label": "500g Glass Jar",
+          "price": 3500
+        },
+        {
+          "label": "1kg Sharing Pack",
+          "price": 5500
+        }
+      ]
+    },
+    {
+      "id": "prod-spiced-chinchin",
+      "categoryId": "chin-chin",
+      "name": "Spiced Nutmeg & Cinnamon Chin Chin",
+      "description": "Warmly aromatic chin chin tossed with freshly grated nutmeg and Ceylon cinnamon in resealable kraft pouches.",
+      "image": "/images/chinchin-spiced.jpg",
+      "featured": true,
+      "visible": true,
+      "options": [
+        {
+          "label": "250g Pouch",
+          "price": 1800
+        },
+        {
+          "label": "500g Pouch",
+          "price": 3300
+        },
+        {
+          "label": "1kg Party Pack",
+          "price": 6000
+        }
+      ]
+    }
+  ],
+  "admin": {
+    "passcode": "febhaven2026"
+  }
+}
