@@ -1,8 +1,57 @@
 import { TRANSLATIONS } from './i18n.js';
 
+const VALID_ROUTES = ['/', '/about', '/products', '/offers', '/contact', '/admin'];
+const IS_GITHUB_PAGES = window.location.hostname.endsWith('.github.io');
+const BASE_PATH = (() => {
+  if (!IS_GITHUB_PAGES) return '';
+  const segs = window.location.pathname.split('/').filter(Boolean);
+  return segs.length > 0 ? `/${segs[0]}` : '';
+})();
+const USE_HASH_ROUTING = IS_GITHUB_PAGES || window.location.protocol === 'file:';
+
+const STATIC_SITE_KEY = 'fh_static_site_v1';
+const STATIC_AUTH_KEY = 'fh_static_authed_v1';
+const STATIC_PASS_HASH_KEY = 'fh_static_pass_hash_v1';
+// SHA-256 of default handover passcode "febhaven2026"
+const DEFAULT_PASS_HASH = '95e4dbc851059c1ca7b75b381e2553ef891564523ad6dd120ba87cb6c5f2e62f';
+
+async function sha256Hex(str) {
+  const buf = new TextEncoder().encode(str);
+  const digest = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function assetUrl(p) {
+  if (!p) return '';
+  if (p.startsWith('http://') || p.startsWith('https://') || p.startsWith('data:')) return p;
+  const clean = p.replace(/^\/+/, '');
+  return BASE_PATH ? `${BASE_PATH}/${clean}` : `/${clean}`;
+}
+
+function routeHref(path) {
+  const norm = normalizePath(path);
+  if (USE_HASH_ROUTING) return norm === '/' ? '#/' : `#${norm}`;
+  return norm;
+}
+
+function getInitialRoute() {
+  if (USE_HASH_ROUTING) {
+    const hashPath = window.location.hash.replace(/^#/, '');
+    if (hashPath) return normalizePath(hashPath);
+  }
+  let p = window.location.pathname;
+  if (BASE_PATH && p.startsWith(BASE_PATH)) {
+    p = p.slice(BASE_PATH.length) || '/';
+  }
+  return normalizePath(p);
+}
+
 const state = {
   site: null,
-  route: normalizePath(window.location.pathname),
+  staticMode: IS_GITHUB_PAGES,
+  route: '/',
   lang: localStorage.getItem('fh_lang') || 'en',
   menuCategory: 'all',
   menuSearch: '',
@@ -20,6 +69,7 @@ const state = {
   draftCategory: null,
   toast: null
 };
+state.route = getInitialRoute();
 
 const BUILTIN_IMAGES = [
   { label: 'Hero Cupcakes & Chin Chin', url: '/images/hero-patisserie.jpg' },
@@ -148,7 +198,12 @@ function navigate(path) {
   const target = normalizePath(path);
   state.route = target;
   state.mobileNavOpen = false;
-  if (window.location.pathname !== target) {
+  if (USE_HASH_ROUTING) {
+    const nextHash = routeHref(target);
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+  } else if (window.location.pathname !== target) {
     window.history.pushState({}, '', target);
   }
   updatePageMeta();
@@ -202,8 +257,8 @@ function renderHeader() {
     </div>
     <header class="site-header">
       <div class="container nav-inner">
-        <a href="/" class="brand-link" data-link="/">
-          <img src="/images/logo.png" alt="${escapeHtml(biz.name)} Logo" class="brand-logo" />
+        <a href="${routeHref('/')}" class="brand-link" data-link="/">
+          <img src="${assetUrl('/images/logo.png')}" alt="${escapeHtml(biz.name)} Logo" class="brand-logo" />
           <div class="brand-text">
             <span class="brand-name">${escapeHtml(biz.name)}</span>
             <span class="brand-slogan">${escapeHtml(biz.slogan)}</span>
@@ -214,10 +269,10 @@ function renderHeader() {
           ${navItems
             .map(
               (item) =>
-                `<a href="${item.path}" data-link="${item.path}" class="nav-link ${state.route === item.path ? 'active' : ''}">${escapeHtml(item.label)}</a>`
+                `<a href="${routeHref(item.path)}" data-link="${item.path}" class="nav-link ${state.route === item.path ? 'active' : ''}">${escapeHtml(item.label)}</a>`
             )
             .join('')}
-          <a href="/admin" data-link="/admin" class="nav-link ${state.route === '/admin' ? 'active' : ''}">${escapeHtml(t('navAdmin'))}</a>
+          <a href="${routeHref('/admin')}" data-link="/admin" class="nav-link ${state.route === '/admin' ? 'active' : ''}">${escapeHtml(t('navAdmin'))}</a>
         </nav>
 
         <div class="nav-actions">
@@ -247,8 +302,8 @@ function renderProductCard(product) {
 
   return `
     <article class="product-card" data-product-id="${escapeHtml(product.id)}">
-      <div class="product-media" data-zoom-img="${escapeHtml(product.image)}" data-zoom-title="${escapeHtml(product.name)}">
-        <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" />
+      <div class="product-media" data-zoom-img="${escapeHtml(assetUrl(product.image))}" data-zoom-title="${escapeHtml(product.name)}">
+        <img src="${escapeHtml(assetUrl(product.image))}" alt="${escapeHtml(product.name)}" loading="lazy" />
         ${product.featured ? `<span class="product-badge">Featured</span>` : ''}
       </div>
       <div class="product-body">
@@ -326,7 +381,7 @@ function renderHomePage() {
               ${icons('whatsapp')}
               <span>${escapeHtml(t('orderOnWa'))}</span>
             </a>
-            <a href="/products" data-link="/products" class="btn btn-primary">
+            <a href="${routeHref('/products')}" data-link="/products" class="btn btn-primary">
               <span>${escapeHtml(t('exploreMenu'))}</span>
             </a>
           </div>
@@ -339,10 +394,10 @@ function renderHomePage() {
 
         <div class="hero-visual">
           <div class="hero-image-frame">
-            <img src="${escapeHtml(biz.heroImage || '/images/hero-patisserie.jpg')}" alt="${escapeHtml(biz.name)} artisanal cupcakes and chin chin" />
+            <img src="${escapeHtml(assetUrl(biz.heroImage || '/images/hero-patisserie.jpg'))}" alt="${escapeHtml(biz.name)} artisanal cupcakes and chin chin" />
           </div>
           <div class="hero-crest-badge">
-            <img src="/images/logo.png" alt="FH Crest" />
+            <img src="${assetUrl('/images/logo.png')}" alt="FH Crest" />
             <div>
               <strong>${escapeHtml(biz.name)}</strong>
               <span>${escapeHtml(biz.slogan)}</span>
@@ -377,7 +432,7 @@ function renderHomePage() {
             <h2 class="section-title">${escapeHtml(t('featuredTitle'))}</h2>
             <p class="section-desc">${escapeHtml(t('featuredSubtitle'))}</p>
           </div>
-          <a href="/products" data-link="/products" class="btn btn-dark">${escapeHtml(t('viewFullMenu'))}</a>
+          <a href="${routeHref('/products')}" data-link="/products" class="btn btn-dark">${escapeHtml(t('viewFullMenu'))}</a>
         </div>
         <div class="products-grid">
           ${showcase.map(renderProductCard).join('')}
@@ -396,14 +451,14 @@ function renderHomePage() {
               <h2 class="section-title">${escapeHtml(state.site.offersConfig.sectionTitle)}</h2>
               <p class="section-desc">${escapeHtml(activeOffers[0].title)} — <strong>${formatXOF(activeOffers[0].price)}</strong>. ${escapeHtml(activeOffers[0].description)}</p>
               <div class="hero-cta" style="margin-top:1.3rem;">
-                <a href="/offers" data-link="/offers" class="btn btn-primary">${escapeHtml(t('viewOffers'))}</a>
+                <a href="${routeHref('/offers')}" data-link="/offers" class="btn btn-primary">${escapeHtml(t('viewOffers'))}</a>
                 <a href="${buildWhatsAppUrl(buildOfferOrderMessage(activeOffers[0]))}" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
                   ${icons('whatsapp')} <span>${escapeHtml(t('orderOnWa'))}</span>
                 </a>
               </div>
             </div>
             <div>
-              <img src="${escapeHtml(activeOffers[0].image)}" alt="${escapeHtml(activeOffers[0].title)}" />
+              <img src="${escapeHtml(assetUrl(activeOffers[0].image))}" alt="${escapeHtml(activeOffers[0].title)}" />
             </div>
           </div>
         </div>
@@ -414,7 +469,7 @@ function renderHomePage() {
     <section class="section ${activeOffers.length > 0 ? 'section-alt' : ''}">
       <div class="container about-grid">
         <div class="about-image">
-          <img src="${escapeHtml(about.image || '/images/about-kitchen.jpg')}" alt="Inside ${escapeHtml(biz.name)} kitchen" loading="lazy" />
+          <img src="${escapeHtml(assetUrl(about.image || '/images/about-kitchen.jpg'))}" alt="Inside ${escapeHtml(biz.name)} kitchen" loading="lazy" />
         </div>
         <div class="about-copy">
           <span class="eyebrow">${escapeHtml(t('aboutEyebrow'))}</span>
@@ -422,8 +477,8 @@ function renderHomePage() {
           <p style="margin-top:1rem;">${escapeHtml(about.story)}</p>
           <div class="commitment-box">${escapeHtml(about.commitment)}</div>
           <div class="hero-cta">
-            <a href="/about" data-link="/about" class="btn btn-outline">${escapeHtml(t('learnMoreAbout'))}</a>
-            <a href="/contact" data-link="/contact" class="btn btn-dark">${escapeHtml(t('navContact'))}</a>
+            <a href="${routeHref('/about')}" data-link="/about" class="btn btn-outline">${escapeHtml(t('learnMoreAbout'))}</a>
+            <a href="${routeHref('/contact')}" data-link="/contact" class="btn btn-dark">${escapeHtml(t('navContact'))}</a>
           </div>
         </div>
       </div>
@@ -448,7 +503,7 @@ function renderAboutPage() {
     <section class="section">
       <div class="container about-grid">
         <div class="about-image">
-          <img src="${escapeHtml(about.image || '/images/about-kitchen.jpg')}" alt="${escapeHtml(biz.name)} kitchen" />
+          <img src="${escapeHtml(assetUrl(about.image || '/images/about-kitchen.jpg'))}" alt="${escapeHtml(biz.name)} kitchen" />
         </div>
         <div class="about-copy">
           <span class="eyebrow">${escapeHtml(biz.city)}</span>
@@ -457,7 +512,7 @@ function renderAboutPage() {
           <p>${escapeHtml(about.offerSummary)}</p>
           <div class="commitment-box">${escapeHtml(about.commitment)}</div>
           <div class="hero-cta">
-            <a href="/products" data-link="/products" class="btn btn-primary">${escapeHtml(t('exploreMenu'))}</a>
+            <a href="${routeHref('/products')}" data-link="/products" class="btn btn-primary">${escapeHtml(t('exploreMenu'))}</a>
             <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
               ${icons('whatsapp')} <span>${escapeHtml(t('enquireOnWa'))}</span>
             </a>
@@ -594,7 +649,7 @@ function renderOffersPage() {
                 <h2>${escapeHtml(t('offersHiddenTitle'))}</h2>
                 <p style="color:var(--brown-700);">${escapeHtml(t('offersHiddenText'))}</p>
                 <div class="hero-cta" style="justify-content:center;margin-top:1.25rem;">
-                  <a href="/products" data-link="/products" class="btn btn-primary">${escapeHtml(t('exploreMenu'))}</a>
+                  <a href="${routeHref('/products')}" data-link="/products" class="btn btn-primary">${escapeHtml(t('exploreMenu'))}</a>
                   <a href="${buildWhatsAppUrl(`Hello ${state.site.business.name}, I would like to enquire about custom packs.`)}" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
                     ${icons('whatsapp')} <span>${escapeHtml(t('enquireOnWa'))}</span>
                   </a>
@@ -609,7 +664,7 @@ function renderOffersPage() {
                     return `
                       <article class="offer-card">
                         <div class="product-media">
-                          <img src="${escapeHtml(offer.image)}" alt="${escapeHtml(offer.title)}" loading="lazy" />
+                          <img src="${escapeHtml(assetUrl(offer.image))}" alt="${escapeHtml(offer.title)}" loading="lazy" />
                           ${offer.badge ? `<span class="product-badge">${escapeHtml(offer.badge)}</span>` : ''}
                         </div>
                         <div class="product-body">
@@ -828,7 +883,7 @@ function renderAdminPage() {
             <span style="font-size:0.86rem;color:var(--gold-300);">Edit your menu, XOF prices, photos, offers, and WhatsApp details anytime.</span>
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-            <a href="/products" data-link="/products" class="btn btn-primary btn-sm">View Live Menu</a>
+            <a href="${routeHref('/products')}" data-link="/products" class="btn btn-primary btn-sm">View Live Menu</a>
             <button type="button" id="adminLogoutBtn" class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.35);">Sign Out</button>
           </div>
         </div>
@@ -843,7 +898,11 @@ function renderAdminPage() {
         </div>
 
         ${
-          state.site._meta?.storageMode === 'ephemeral'
+          state.staticMode
+            ? `<div class="notice-pill" style="margin-bottom:1rem;">
+                <strong>GitHub Pages Static Mode:</strong> Admin changes preview and save inside this browser. Use <em>Download Menu Backup (JSON)</em> in <strong>Business, About &amp; Delivery</strong> to update <code>data/site-data.json</code> on GitHub for all visitors.
+               </div>`
+            : state.site._meta?.storageMode === 'ephemeral'
             ? `<div class="notice-pill" style="margin-bottom:1rem;">
                 <strong>Cloud Sync Note:</strong> Running in serverless preview mode without a connected KV database. Admin edits work in this session, and you can download a backup JSON in <em>Business, About &amp; Delivery</em> or connect <strong>Upstash Redis / Vercel KV</strong> for permanent live edits.
                </div>`
@@ -938,7 +997,7 @@ function renderAdminProductsTab() {
           const minPrice = Math.min(...(p.options || [{ price: 0 }]).map((o) => Number(o.price) || 0));
           return `
             <div class="admin-item-row">
-              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="admin-thumb" />
+              <img src="${escapeHtml(assetUrl(p.image))}" alt="${escapeHtml(p.name)}" class="admin-thumb" />
               <div>
                 <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;margin-bottom:0.25rem;">
                   <strong>${escapeHtml(p.name)}</strong>
@@ -1098,7 +1157,7 @@ function renderAdminOffersTab() {
         .map(
           (o) => `
         <div class="admin-item-row">
-          <img src="${escapeHtml(o.image)}" alt="${escapeHtml(o.title)}" class="admin-thumb" />
+          <img src="${escapeHtml(assetUrl(o.image))}" alt="${escapeHtml(o.title)}" class="admin-thumb" />
           <div>
             <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;margin-bottom:0.2rem;">
               <strong>${escapeHtml(o.title)}</strong>
@@ -1251,7 +1310,7 @@ function renderFooter() {
         <div class="footer-grid">
           <div>
             <div class="footer-brand">
-              <img src="/images/logo.png" alt="${escapeHtml(biz.name)}" />
+              <img src="${assetUrl('/images/logo.png')}" alt="${escapeHtml(biz.name)}" />
               <div>
                 <strong style="display:block;font-family:var(--font-serif);font-size:1.3rem;color:var(--gold-300);">${escapeHtml(biz.name)}</strong>
                 <span style="font-size:0.78rem;letter-spacing:0.14em;color:var(--cream-300);">${escapeHtml(biz.slogan)}</span>
@@ -1265,12 +1324,12 @@ function renderFooter() {
           <div class="footer-col">
             <h4>${escapeHtml(t('footerNav'))}</h4>
             <div class="footer-links">
-              <a href="/" data-link="/">${escapeHtml(t('navHome'))}</a>
-              <a href="/about" data-link="/about">${escapeHtml(t('navAbout'))}</a>
-              <a href="/products" data-link="/products">${escapeHtml(t('navProducts'))}</a>
-              ${offersVisible ? `<a href="/offers" data-link="/offers">${escapeHtml(t('navOffers'))}</a>` : ''}
-              <a href="/contact" data-link="/contact">${escapeHtml(t('navContact'))}</a>
-              <a href="/admin" data-link="/admin">${escapeHtml(t('navAdmin'))}</a>
+              <a href="${routeHref('/')}" data-link="/">${escapeHtml(t('navHome'))}</a>
+              <a href="${routeHref('/about')}" data-link="/about">${escapeHtml(t('navAbout'))}</a>
+              <a href="${routeHref('/products')}" data-link="/products">${escapeHtml(t('navProducts'))}</a>
+              ${offersVisible ? `<a href="${routeHref('/offers')}" data-link="/offers">${escapeHtml(t('navOffers'))}</a>` : ''}
+              <a href="${routeHref('/contact')}" data-link="/contact">${escapeHtml(t('navContact'))}</a>
+              <a href="${routeHref('/admin')}" data-link="/admin">${escapeHtml(t('navAdmin'))}</a>
             </div>
           </div>
 
@@ -1354,6 +1413,17 @@ async function persistSite(extraPayload = {}) {
     ...extraPayload
   };
 
+  if (state.staticMode) {
+    if (extraPayload.newPasscode) {
+      localStorage.setItem(STATIC_PASS_HASH_KEY, await sha256Hex(extraPayload.newPasscode));
+    }
+    const cleanSite = { ...payload };
+    delete cleanSite.newPasscode;
+    localStorage.setItem(STATIC_SITE_KEY, JSON.stringify(cleanSite));
+    state.site = cleanSite;
+    return;
+  }
+
   const res = await fetch('/api/site', {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
@@ -1399,6 +1469,13 @@ async function handleImageUpload(file, targetInputId) {
     return;
   }
   const dataUrl = await compressImageToDataUrl(file);
+
+  if (state.staticMode) {
+    const inputEl = document.getElementById(targetInputId);
+    if (inputEl) inputEl.value = dataUrl;
+    showToast('Photo prepared cleanly!', 'success');
+    return;
+  }
 
   const res = await fetch('/api/upload', {
     method: 'POST',
@@ -1496,7 +1573,11 @@ function attachEvents() {
     }
 
     if (e.target.closest('#adminLogoutBtn')) {
-      await fetch('/api/admin/logout', { method: 'POST' });
+      if (state.staticMode) {
+        sessionStorage.removeItem(STATIC_AUTH_KEY);
+      } else {
+        await fetch('/api/admin/logout', { method: 'POST' }).catch(() => null);
+      }
       state.adminAuthed = false;
       showToast('Signed out of Owner Dashboard.');
       return;
@@ -1804,6 +1885,19 @@ function attachEvents() {
 
     if (e.target.id === 'adminLoginForm') {
       const passcode = document.getElementById('adminPassInput').value;
+      if (state.staticMode) {
+        const expectedHash = localStorage.getItem(STATIC_PASS_HASH_KEY) || DEFAULT_PASS_HASH;
+        const enteredHash = await sha256Hex(passcode);
+        if (enteredHash !== expectedHash) {
+          showToast('Incorrect passcode. Please try again.', 'error');
+          return;
+        }
+        sessionStorage.setItem(STATIC_AUTH_KEY, '1');
+        state.adminAuthed = true;
+        showToast('Welcome to the Owner Dashboard!');
+        return;
+      }
+
       const res = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1953,20 +2047,50 @@ function syncDraftProductFromDom() {
 
 async function boot() {
   try {
-    const [siteRes, sessRes] = await Promise.all([
-      fetch('/api/site'),
-      fetch('/api/admin/session').catch(() => null)
-    ]);
-    state.site = await siteRes.json();
-    if (sessRes && sessRes.ok) {
-      const sess = await sessRes.json();
-      state.adminAuthed = Boolean(sess.authenticated);
+    let loaded = false;
+    if (!IS_GITHUB_PAGES) {
+      try {
+        const [siteRes, sessRes] = await Promise.all([
+          fetch('/api/site'),
+          fetch('/api/admin/session').catch(() => null)
+        ]);
+        if (siteRes.ok && (siteRes.headers.get('content-type') || '').includes('application/json')) {
+          state.site = await siteRes.json();
+          state.staticMode = false;
+          if (sessRes && sessRes.ok) {
+            const sess = await sessRes.json();
+            state.adminAuthed = Boolean(sess.authenticated);
+          }
+          loaded = true;
+        }
+      } catch {
+        // fall through to static mode
+      }
     }
+
+    if (!loaded) {
+      state.staticMode = true;
+      const savedLocal = localStorage.getItem(STATIC_SITE_KEY);
+      if (savedLocal) {
+        state.site = JSON.parse(savedLocal);
+      } else {
+        const staticRes = await fetch(assetUrl('/data/site-data.json'));
+        if (!staticRes.ok) throw new Error('Static data unavailable');
+        state.site = await staticRes.json();
+      }
+      state.adminAuthed = sessionStorage.getItem(STATIC_AUTH_KEY) === '1';
+    }
+
     updatePageMeta();
     attachEvents();
     render();
     window.addEventListener('popstate', () => {
-      state.route = normalizePath(window.location.pathname);
+      state.route = getInitialRoute();
+      updatePageMeta();
+      render();
+    });
+    window.addEventListener('hashchange', () => {
+      state.route = getInitialRoute();
       updatePageMeta();
       render();
     });
@@ -1974,7 +2098,7 @@ async function boot() {
     document.getElementById('app').innerHTML = `
       <div style="padding:3rem;text-align:center;">
         <h1>FEB HAVEN PATISSERIE</h1>
-        <p>Unable to load menu data. Please make sure the server is running.</p>
+        <p>Unable to load menu data. Please refresh the page.</p>
       </div>
     `;
   }

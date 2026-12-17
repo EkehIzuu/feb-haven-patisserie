@@ -3,24 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      var h = location.hostname;
+      var segs = location.pathname.split('/').filter(Boolean);
+      var base = document.createElement('base');
+      base.href = h.endsWith('.github.io') && segs.length > 0 ? '/' + segs[0] + '/' : '/';
+      document.head.appendChild(base);
+    })();
+  </script>
   <title>FEB HAVEN PATISSERIE — Artisanal Cupcakes, Chin Chin &amp; Pastries in Abidjan</title>
   <meta name="description" content="FEB HAVEN PATISSERIE — DON'T WAIT, CREATE. Discover handcrafted cupcakes, golden crunchy chin chin, and artisanal pastries in Abidjan, Côte d'Ivoire. View prices in CFA francs (XOF) and order easily on WhatsApp." />
   <meta name="theme-color" content="#2A150D" />
   <meta property="og:title" content="FEB HAVEN PATISSERIE — DON'T WAIT, CREATE" />
   <meta property="og:description" content="Handcrafted cupcakes, golden crunchy chin chin, and artisanal baked treats in Abidjan, Côte d'Ivoire. Browse our menu and order directly on WhatsApp." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="/images/hero-patisserie.jpg" />
-  <link rel="icon" type="image/png" href="/images/favicon.png" />
+  <meta property="og:image" content="images/hero-patisserie.jpg" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div id="app">
     <div class="boot-loader" aria-live="polite">
-      <img src="/images/logo.png" alt="FEB HAVEN PATISSERIE" class="boot-logo" />
+      <img src="images/logo.png" alt="FEB HAVEN PATISSERIE" class="boot-logo" />
       <p>Loading FEB HAVEN PATISSERIE…</p>
     </div>
   </div>
@@ -30,6 +39,6 @@
       <p>Please enable JavaScript to browse our menu and place orders via WhatsApp.</p>
     </div>
   </noscript>
-  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
