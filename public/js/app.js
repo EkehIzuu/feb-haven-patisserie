@@ -72,13 +72,25 @@ const state = {
 state.route = getInitialRoute();
 
 const BUILTIN_IMAGES = [
-  { label: 'Hero Cupcakes & Chin Chin', url: '/images/hero-patisserie.jpg' },
+  { label: 'Hero Showcase', url: '/images/hero-patisserie.jpg' },
   { label: 'Kitchen Craft', url: '/images/about-kitchen.jpg' },
   { label: 'Vanilla Gold Cupcakes', url: '/images/cupcake-vanilla-gold.jpg' },
   { label: 'Chocolate Espresso Cupcakes', url: '/images/cupcake-chocolate-espresso.jpg' },
   { label: 'Red Velvet & Caramel Cupcakes', url: '/images/cupcake-caramel-velvet.jpg' },
-  { label: 'Classic Golden Chin Chin', url: '/images/chinchin-classic.jpg' },
-  { label: 'Spiced Nutmeg Chin Chin', url: '/images/chinchin-spiced.jpg' }
+  { label: 'Doughnuts', url: '/images/doughnuts.jpg' },
+  { label: 'Cookies', url: '/images/cookies.jpg' },
+  { label: 'Fish Rolls', url: '/images/fish-rolls.jpg' },
+  { label: 'Meat Pies', url: '/images/meat-pies.jpg' },
+  { label: 'Classic Chin Chin', url: '/images/chinchin-classic.jpg' },
+  { label: 'Spiced Chin Chin', url: '/images/chinchin-spiced.jpg' },
+  { label: 'Samosas', url: '/images/samosas.jpg' },
+  { label: 'Egg Rolls', url: '/images/egg-rolls.jpg' },
+  { label: 'Puff Puff', url: '/images/puff-puff.jpg' },
+  { label: 'Buns', url: '/images/buns.jpg' },
+  { label: 'Shawarma', url: '/images/shawarma.jpg' },
+  { label: 'Burgers', url: '/images/burgers.jpg' },
+  { label: 'Parfaits', url: '/images/parfaits.jpg' },
+  { label: 'Food Trays', url: '/images/food-trays.jpg' }
 ];
 
 function normalizePath(pathname) {
@@ -99,6 +111,10 @@ function escapeHtml(str) {
 function formatXOF(amount) {
   const num = Number(amount) || 0;
   return `${num.toLocaleString('fr-FR')} FCFA`;
+}
+
+function shouldShowPrice(amount) {
+  return state.site?.business?.showPrices !== false && Number(amount) > 0;
 }
 
 function cleanWaDigits(numberStr) {
@@ -166,32 +182,34 @@ function buildProductOrderMessage(product) {
   const unitPrice = Number(active.price) || 0;
   const total = unitPrice * qty;
   const biz = state.site?.business?.name || 'FEB HAVEN PATISSERIE';
-  return [
+  const lines = [
     `Hello ${biz}, I would like to order:`,
     `- Product: ${product.name}`,
     `- Option / Pack: ${active.label}`,
-    `- Quantity: ${qty}`,
-    `- Displayed Price: ${formatXOF(unitPrice)} each (Total: ${formatXOF(total)})`,
-    '',
-    'Please let me know availability and delivery/pickup details in Abidjan. Thank you!'
-  ].join('\n');
+    `- Quantity: ${qty}`
+  ];
+  if (shouldShowPrice(unitPrice)) {
+    lines.push(`- Displayed Price: ${formatXOF(unitPrice)} each (Total: ${formatXOF(total)})`);
+  }
+  lines.push('', 'Please confirm the price, availability, and delivery/pickup details in Abidjan. Thank you!');
+  return lines.join('\n');
 }
 
 function buildProductEnquiryMessage(product) {
   const { active } = getSelectedOption(product);
   const biz = state.site?.business?.name || 'FEB HAVEN PATISSERIE';
-  return `Hello ${biz}, I would like to enquire about "${product.name}" (${active.label} — ${formatXOF(active.price)}).`;
+  const priceTag = shouldShowPrice(active.price) ? ` — ${formatXOF(active.price)}` : '';
+  return `Hello ${biz}, I would like to enquire about "${product.name}" (${active.label}${priceTag}).`;
 }
 
 function buildOfferOrderMessage(offer) {
   const biz = state.site?.business?.name || 'FEB HAVEN PATISSERIE';
-  return [
-    `Hello ${biz}, I would like to order this Special Offer:`,
-    `- Offer: ${offer.title}`,
-    `- Offer Price: ${formatXOF(offer.price)}`,
-    '',
-    'Please confirm availability and delivery/collection options. Thank you!'
-  ].join('\n');
+  const lines = [`Hello ${biz}, I would like to order this Special Offer:`, `- Offer: ${offer.title}`];
+  if (shouldShowPrice(offer.price)) {
+    lines.push(`- Offer Price: ${formatXOF(offer.price)}`);
+  }
+  lines.push('', 'Please confirm pricing, availability, and delivery/collection options. Thank you!');
+  return lines.join('\n');
 }
 
 function navigate(path) {
@@ -324,7 +342,7 @@ function renderProductCard(product) {
                 data-select-opt="${escapeHtml(product.id)}"
                 data-opt-idx="${i}">
                 <strong>${escapeHtml(opt.label)}</strong>
-                <span>${formatXOF(opt.price)}</span>
+                ${shouldShowPrice(opt.price) ? `<span>${formatXOF(opt.price)}</span>` : ''}
               </button>`
               )
               .join('')}
@@ -334,8 +352,13 @@ function renderProductCard(product) {
         <div class="product-order-bar">
           <div class="price-qty-row">
             <div class="price-display">
-              <span class="price-amount">${formatXOF(total)}</span>
-              <span class="price-sub">${qty > 1 ? `${qty} × ${formatXOF(active.price)}` : escapeHtml(active.label)}</span>
+              ${
+                shouldShowPrice(active.price)
+                  ? `<span class="price-amount">${formatXOF(total)}</span>
+                     <span class="price-sub">${qty > 1 ? `${qty} × ${formatXOF(active.price)}` : escapeHtml(active.label)}</span>`
+                  : `<span class="price-amount" style="font-size:1rem;color:var(--brown-700);">${escapeHtml(active.label)}</span>
+                     <span class="price-sub">${escapeHtml(t('priceOnEnquiry'))}</span>`
+              }
             </div>
             <div class="qty-stepper" aria-label="${escapeHtml(t('quantity'))}">
               <button type="button" data-qty-delta="${escapeHtml(product.id)}" data-delta="-1" aria-label="Decrease quantity">−</button>
@@ -356,6 +379,40 @@ function renderProductCard(product) {
         </div>
       </div>
     </article>
+  `;
+}
+
+function renderCustomEnquirySection(altSection = false) {
+  const biz = state.site.business;
+  const co = state.site.customOrder || {
+    heading: 'LOOKING FOR SOMETHING ELSE?',
+    question: 'Have a particular snack or small chops in mind that isn’t listed in our catalogue?',
+    body: 'No worries! Send us a DM or contact us on WhatsApp to make an enquiry. Let us know what you would like, and we’ll be happy to discuss how we can make it happen for you.',
+    closing: 'At FEB HAVEN PATISSERIE, your cravings inspire our creations!'
+  };
+  const customWa = buildWhatsAppUrl(
+    `Hello ${biz.name}, I have a custom snack / small chops enquiry that isn't listed in the catalogue:`
+  );
+
+  return `
+    <section class="section ${altSection ? 'section-alt' : ''}">
+      <div class="container">
+        <div class="custom-enquiry-box">
+          <div>
+            <span class="eyebrow">${escapeHtml(biz.slogan)}</span>
+            <h2>${escapeHtml(co.heading)}</h2>
+            <p><strong>${escapeHtml(co.question)}</strong></p>
+            <p>${escapeHtml(co.body)}</p>
+            <p class="custom-enquiry-closing">${escapeHtml(co.closing)}</p>
+          </div>
+          <div>
+            <a href="${customWa}" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+              ${icons('whatsapp')} <span>${escapeHtml(t('enquireOnWa'))}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   `;
 }
 
@@ -387,14 +444,14 @@ function renderHomePage() {
           </div>
           <div class="hero-meta">
             <span class="hero-meta-item">${icons('pin')} ${escapeHtml(biz.city)}</span>
-            <span class="hero-meta-item">${icons('tag')} Prices in CFA Francs (XOF)</span>
-            <span class="hero-meta-item">${icons('bag')} Cupcakes, Chin Chin &amp; More</span>
+            <span class="hero-meta-item">${icons('tag')} ${biz.showPrices ? 'Prices in CFA Francs (XOF)' : 'Custom Packs &amp; Trays Available'}</span>
+            <span class="hero-meta-item">${icons('bag')} Pastries, Small Chops &amp; Food Items</span>
           </div>
         </div>
 
         <div class="hero-visual">
           <div class="hero-image-frame">
-            <img src="${escapeHtml(assetUrl(biz.heroImage || '/images/hero-patisserie.jpg'))}" alt="${escapeHtml(biz.name)} artisanal cupcakes and chin chin" />
+            <img src="${escapeHtml(assetUrl(biz.heroImage || '/images/hero-patisserie.jpg'))}" alt="${escapeHtml(biz.name)} artisanal pastries and small chops" />
           </div>
           <div class="hero-crest-badge">
             <img src="${assetUrl('/images/logo.png')}" alt="FH Crest" />
@@ -449,7 +506,7 @@ function renderHomePage() {
             <div>
               <span class="eyebrow">${escapeHtml(t('specialOffersEyebrow'))}</span>
               <h2 class="section-title">${escapeHtml(state.site.offersConfig.sectionTitle)}</h2>
-              <p class="section-desc">${escapeHtml(activeOffers[0].title)} — <strong>${formatXOF(activeOffers[0].price)}</strong>. ${escapeHtml(activeOffers[0].description)}</p>
+              <p class="section-desc">${escapeHtml(activeOffers[0].title)}${shouldShowPrice(activeOffers[0].price) ? ` — <strong>${formatXOF(activeOffers[0].price)}</strong>` : ''}. ${escapeHtml(activeOffers[0].description)}</p>
               <div class="hero-cta" style="margin-top:1.3rem;">
                 <a href="${routeHref('/offers')}" data-link="/offers" class="btn btn-primary">${escapeHtml(t('viewOffers'))}</a>
                 <a href="${buildWhatsAppUrl(buildOfferOrderMessage(activeOffers[0]))}" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
@@ -483,6 +540,8 @@ function renderHomePage() {
         </div>
       </div>
     </section>
+
+    ${renderCustomEnquirySection(activeOffers.length === 0)}
   `;
 }
 
@@ -625,6 +684,8 @@ function renderProductsPage() {
         }
       </div>
     </section>
+
+    ${renderCustomEnquirySection(true)}
   `;
 }
 
@@ -671,9 +732,13 @@ function renderOffersPage() {
                           <h2 class="product-title" style="font-size:1.55rem;">${escapeHtml(offer.title)}</h2>
                           <p class="product-desc">${escapeHtml(offer.description)}</p>
                           <div class="offer-price-row">
-                            <span class="offer-price-now">${formatXOF(offer.price)}</span>
-                            ${hasOriginal ? `<span class="offer-price-was">${formatXOF(offer.originalPrice)}</span>` : ''}
-                            ${savings > 0 ? `<span class="offer-savings">Save ${formatXOF(savings)}</span>` : ''}
+                            ${
+                              shouldShowPrice(offer.price)
+                                ? `<span class="offer-price-now">${formatXOF(offer.price)}</span>
+                                   ${hasOriginal ? `<span class="offer-price-was">${formatXOF(offer.originalPrice)}</span>` : ''}
+                                   ${savings > 0 ? `<span class="offer-savings">Save ${formatXOF(savings)}</span>` : ''}`
+                                : `<span class="offer-price-now" style="font-size:1rem;color:var(--brown-700);">${escapeHtml(t('priceOnEnquiry'))}</span>`
+                            }
                           </div>
                           ${offer.validity ? `<div class="price-sub">${escapeHtml(offer.validity)}</div>` : ''}
                           <div class="product-order-bar">
@@ -689,6 +754,8 @@ function renderOffersPage() {
         }
       </div>
     </section>
+
+    ${renderCustomEnquirySection(true)}
   `;
 }
 
@@ -1006,7 +1073,7 @@ function renderAdminProductsTab() {
                   ${p.visible === false ? '<span class="pill-muted">Hidden</span>' : ''}
                 </div>
                 <div style="font-size:0.86rem;color:var(--brown-700);">
-                  From <strong>${formatXOF(minPrice)}</strong> &bull; ${(p.options || []).length} option(s)
+                  ${shouldShowPrice(minPrice) ? `From <strong>${formatXOF(minPrice)}</strong> &bull; ` : ''}${(p.options || []).length} option(s)
                 </div>
               </div>
               <div class="admin-row-actions">
@@ -1164,7 +1231,7 @@ function renderAdminOffersTab() {
               ${o.badge ? `<span class="pill-gold">${escapeHtml(o.badge)}</span>` : ''}
               ${o.visible === false ? '<span class="pill-muted">Hidden</span>' : ''}
             </div>
-            <div style="font-size:0.86rem;color:var(--brown-700);">${formatXOF(o.price)}</div>
+            <div style="font-size:0.86rem;color:var(--brown-700);">${shouldShowPrice(o.price) ? formatXOF(o.price) : 'Price on WhatsApp'}</div>
           </div>
           <div class="admin-row-actions">
             <button type="button" class="btn btn-outline btn-sm" data-toggle-offer-vis="${escapeHtml(o.id)}">
@@ -1184,11 +1251,12 @@ function renderAdminSettingsTab() {
   const biz = state.site.business;
   const about = state.site.about;
   const del = state.site.delivery;
+  const co = state.site.customOrder || { heading: '', question: '', body: '', closing: '' };
 
   return `
     <form id="settingsEditorForm" class="form-stack">
       <div class="admin-card">
-        <h2 style="font-family:var(--font-serif);margin-top:0;">Brand &amp; Contact Details</h2>
+        <h2 style="font-family:var(--font-serif);margin-top:0;">Brand, Pricing &amp; Contact Details</h2>
         <div class="admin-grid-2">
           <div class="field">
             <label for="sBizName">Business Name</label>
@@ -1215,6 +1283,12 @@ function renderAdminSettingsTab() {
             <input id="sTt" type="url" value="${escapeHtml(biz.tiktokUrl || '')}" placeholder="https://tiktok.com/@..." />
           </div>
         </div>
+        <div style="margin-top:0.9rem;">
+          <label class="switch-row">
+            <input id="sShowPrices" type="checkbox" ${biz.showPrices !== false ? 'checked' : ''} />
+            <span>Show prices in CFA francs (XOF) on website (uncheck for "Price confirmed on WhatsApp")</span>
+          </label>
+        </div>
         <div class="field" style="margin-top:0.85rem;">
           <label for="sHeroTitle">Home Hero Headline</label>
           <input id="sHeroTitle" type="text" required value="${escapeHtml(biz.heroTitle)}" />
@@ -1222,6 +1296,28 @@ function renderAdminSettingsTab() {
         <div class="field" style="margin-top:0.85rem;">
           <label for="sHeroSub">Home Hero Subtitle</label>
           <textarea id="sHeroSub" rows="2">${escapeHtml(biz.heroSubtitle)}</textarea>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h2 style="font-family:var(--font-serif);margin-top:0;">Custom Cravings (&ldquo;Looking for Something Else?&rdquo;)</h2>
+        <div class="form-stack">
+          <div class="field">
+            <label for="sCustomHead">Section Heading</label>
+            <input id="sCustomHead" type="text" value="${escapeHtml(co.heading)}" />
+          </div>
+          <div class="field">
+            <label for="sCustomQuestion">Lead Question</label>
+            <input id="sCustomQuestion" type="text" value="${escapeHtml(co.question)}" />
+          </div>
+          <div class="field">
+            <label for="sCustomBody">Message</label>
+            <textarea id="sCustomBody" rows="2">${escapeHtml(co.body)}</textarea>
+          </div>
+          <div class="field">
+            <label for="sCustomClose">Closing Line</label>
+            <input id="sCustomClose" type="text" value="${escapeHtml(co.closing)}" />
+          </div>
         </div>
       </div>
 
@@ -1347,7 +1443,7 @@ function renderFooter() {
 
         <div class="footer-bottom">
           <span>&copy; ${new Date().getFullYear()} ${escapeHtml(biz.name)} &mdash; ${escapeHtml(biz.slogan)}</span>
-          <span>Currency: CFA Francs (XOF)</span>
+          <span>${biz.showPrices !== false ? 'Currency: CFA Francs (XOF)' : 'Ordering &amp; Pricing via WhatsApp'}</span>
         </div>
       </div>
     </footer>
@@ -1405,6 +1501,7 @@ async function persistSite(extraPayload = {}) {
   const payload = {
     business: state.site.business,
     about: state.site.about,
+    customOrder: state.site.customOrder,
     delivery: state.site.delivery,
     offersConfig: state.site.offersConfig,
     offers: state.site.offers,
@@ -1996,8 +2093,15 @@ function attachEvents() {
         phoneNumber: document.getElementById('sPhone').value.trim(),
         instagramUrl: document.getElementById('sIg').value.trim(),
         tiktokUrl: document.getElementById('sTt').value.trim(),
+        showPrices: document.getElementById('sShowPrices').checked,
         heroTitle: document.getElementById('sHeroTitle').value.trim(),
         heroSubtitle: document.getElementById('sHeroSub').value.trim()
+      };
+      state.site.customOrder = {
+        heading: document.getElementById('sCustomHead').value.trim(),
+        question: document.getElementById('sCustomQuestion').value.trim(),
+        body: document.getElementById('sCustomBody').value.trim(),
+        closing: document.getElementById('sCustomClose').value.trim()
       };
       state.site.about = {
         ...state.site.about,

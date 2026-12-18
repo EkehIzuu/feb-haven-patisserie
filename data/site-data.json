@@ -2,199 +2,304 @@
   "business": {
     "name": "FEB HAVEN PATISSERIE",
     "slogan": "DON'T WAIT, CREATE",
-    "tagline": "Handcrafted cupcakes, golden crunchy chin chin, and artisanal baked treats made fresh in Abidjan.",
+    "tagline": "Handcrafted cakes & pastries, small chops & snacks, and freshly prepared food items in Abidjan.",
     "city": "Abidjan, Côte d’Ivoire",
     "currency": "XOF",
     "currencyLabel": "FCFA",
+    "showPrices": false,
     "whatsappNumber": "+225 01 60 24 44 81",
     "phoneNumber": "+225 01 60 24 44 81",
     "email": "",
     "instagramUrl": "",
     "tiktokUrl": "",
-    "heroTitle": "Artisanal Cupcakes & Golden Chin Chin, Crafted Fresh in Abidjan",
-    "heroSubtitle": "Discover freshly baked treats, honest prices in CFA francs, and effortless ordering directly through WhatsApp.",
+    "heroTitle": "Artisanal Pastries, Small Chops & Food Items, Crafted Fresh in Abidjan",
+    "heroSubtitle": "Explore our cakes & pastries, small chops & snacks, and savoury food items—order or request custom treats directly on WhatsApp.",
     "heroImage": "/images/hero-patisserie.jpg"
   },
   "about": {
-    "heading": "Baked with Warmth, Precision, and Passion",
-    "story": "FEB HAVEN PATISSERIE is an Abidjan-based baking and food craft kitchen built on a simple belief: DON'T WAIT, CREATE. Every batch of our pillowy cupcakes and crisp, golden chin chin is prepared fresh with carefully selected ingredients, balanced flavours, and attention to detail.",
-    "offerSummary": "From everyday sweet cravings and office snacking jars to bespoke sharing boxes for family gatherings and events across Abidjan, we bring approachable luxury to pastries and local favourites—without the wait.",
-    "commitment": "We are committed to consistent freshness, transparent pricing in CFA francs (XOF), clean packaging, and personal customer service directly on WhatsApp.",
+    "heading": "Baked & Prepared with Warmth, Precision, and Passion",
+    "story": "FEB HAVEN PATISSERIE is an Abidjan-based baking, pastry, and food craft kitchen built on a simple belief: DON'T WAIT, CREATE. From pillowy cupcakes, glazed doughnuts, and flaky meat pies to crunchy chin chin, samosas, puff puff, shawarma, and curated food trays, every batch is made fresh with carefully selected ingredients.",
+    "offerSummary": "Whether you are ordering everyday snacks, office lunch boxes, or generous small chops platters and food trays for gatherings in Abidjan, we bring approachable luxury and generous flavour to every bite.",
+    "commitment": "We are committed to consistent freshness, clean presentation, flexible custom requests, and personal service directly on WhatsApp.",
     "image": "/images/about-kitchen.jpg",
     "highlights": [
       {
         "title": "Freshly Made in Small Batches",
-        "text": "Prepared in small runs so every cupcake sponge stays tender and every chin chin bite delivers a satisfying crunch."
+        "text": "Every pastry, small chop, and food item is prepared fresh to order for rich flavour and satisfying texture."
       },
       {
-        "title": "Clear Prices in CFA Francs",
-        "text": "Browse photos, pack sizes, and upfront XOF pricing anytime without having to ask for a price list."
+        "title": "Wide Variety & Custom Cravings",
+        "text": "From cupcakes and doughnuts to puff puff, samosas, burgers, and food trays—plus custom enquiries whenever you crave something special."
       },
       {
         "title": "Direct WhatsApp Ordering",
-        "text": "Tap once on any item to open WhatsApp with your selection pre-filled—confirm availability and delivery in seconds."
+        "text": "Tap once on any item to open WhatsApp with your selection pre-filled—confirm availability, pricing, and delivery in seconds."
       }
     ]
   },
+  "customOrder": {
+    "heading": "LOOKING FOR SOMETHING ELSE?",
+    "question": "Have a particular snack or small chops in mind that isn’t listed in our catalogue?",
+    "body": "No worries! Send us a DM or contact us on WhatsApp to make an enquiry. Let us know what you would like, and we’ll be happy to discuss how we can make it happen for you.",
+    "closing": "At FEB HAVEN PATISSERIE, your cravings inspire our creations!"
+  },
   "delivery": {
-    "statusNote": "Final delivery areas, fees, order lead times, and operating hours are confirmed with the owner on WhatsApp prior to launch.",
-    "areas": "Abidjan (delivery zones to be confirmed with the business owner)",
-    "fees": "Confirmed directly on WhatsApp based on your Abidjan location (no unconfirmed fixed fees published)",
+    "statusNote": "Final delivery areas, fees, order lead times, and operating hours are confirmed directly with the owner on WhatsApp.",
+    "areas": "Abidjan (delivery zones confirmed on WhatsApp)",
+    "fees": "Confirmed directly on WhatsApp based on your Abidjan location",
     "leadTime": "Confirmed on WhatsApp depending on batch schedule and pack size",
-    "hours": "To be confirmed by the owner before launch",
+    "hours": "Confirmed on WhatsApp upon enquiry",
     "collection": "Pickup / collection arrangements are shared directly on WhatsApp upon order confirmation"
   },
   "offersConfig": {
     "enabled": true,
     "sectionTitle": "Special Offers & Tasting Bundles",
-    "sectionSubtitle": "Curated combos and seasonal treats—available for a limited time via WhatsApp."
+    "sectionSubtitle": "Curated pastries, small chops combos, and event trays—enquire or order directly via WhatsApp."
   },
   "offers": [
     {
       "id": "offer-tasting-duo",
-      "title": "The Haven Tasting Duo",
-      "badge": "Bundle Offer",
-      "description": "6 Madagascar Vanilla Gold Cupcakes paired with a 500g glass jar of Classic Golden Chin Chin—ideal for weekend hosting or gifting.",
-      "price": 7500,
-      "originalPrice": 8500,
-      "validity": "Available while current batch lasts",
+      "title": "The Haven Pastry & Crunch Box",
+      "badge": "Popular Combo",
+      "description": "Assorted freshly baked cupcakes paired with crispy golden chin chin—ideal for weekend hosting, office treats, or gifting.",
+      "price": 0,
+      "originalPrice": 0,
+      "validity": "Enquire on WhatsApp for current pack options & availability",
       "image": "/images/hero-patisserie.jpg",
       "visible": true
     },
     {
-      "id": "offer-office-crunch",
-      "title": "Office & Family Chin Chin Trio",
-      "badge": "Popular Pack",
-      "description": "Three 250g resealable pouches (Classic Golden & Spiced Nutmeg-Cinnamon) prepared fresh for sharing.",
-      "price": 4500,
-      "originalPrice": 5200,
-      "validity": "Order 24 hours ahead on WhatsApp",
-      "image": "/images/chinchin-spiced.jpg",
+      "id": "offer-small-chops-tray",
+      "title": "Small Chops & Bites Sharing Tray",
+      "badge": "Event Favourite",
+      "description": "A crowd-pleasing mix of puff puff, samosas, spring rolls, and savoury bites prepared fresh for meetings and celebrations.",
+      "price": 0,
+      "originalPrice": 0,
+      "validity": "Order ahead on WhatsApp for your preferred tray size",
+      "image": "/images/food-trays.jpg",
       "visible": true
     }
   ],
   "categories": [
     {
-      "id": "cupcakes",
-      "name": "Cupcakes",
-      "description": "Soft, flavourful sponges topped with silky buttercream swirls and artisanal finishes.",
+      "id": "cakes-pastries",
+      "name": "Cakes & Pastries",
+      "description": "Cupcakes, glazed & sugared doughnuts, butter cookies, crispy fish rolls, and flaky meat pies.",
       "visible": true,
       "order": 1
     },
     {
-      "id": "chin-chin",
-      "name": "Chin Chin",
-      "description": "Crisp, lightly sweetened golden pastry bites fried to an airy crunch in classic and spiced varieties.",
+      "id": "small-chops",
+      "name": "Small Chops & Snacks",
+      "description": "Crunchy chin chin, crispy samosas, golden egg rolls, pillowy puff puff, and traditional buns.",
       "visible": true,
       "order": 2
+    },
+    {
+      "id": "other-food",
+      "name": "Other Food Items",
+      "description": "Grilled shawarma wraps, gourmet brioche burgers, layered parfaits, and curated food trays.",
+      "visible": true,
+      "order": 3
     }
   ],
   "products": [
     {
-      "id": "prod-vanilla-gold-cupcakes",
-      "categoryId": "cupcakes",
-      "name": "Madagascar Vanilla & Gold Cupcakes",
-      "description": "Tender vanilla bean sponge crowned with whipped cream buttercream and delicate edible gold leaf accents.",
+      "id": "prod-cupcakes",
+      "categoryId": "cakes-pastries",
+      "name": "Cupcakes",
+      "description": "Soft, freshly baked cupcakes available plain or crowned with silky buttercream swirls and classic toppings.",
       "image": "/images/cupcake-vanilla-gold.jpg",
       "featured": true,
       "visible": true,
       "options": [
-        {
-          "label": "Box of 6",
-          "price": 5000
-        },
-        {
-          "label": "Box of 12",
-          "price": 9500
-        },
-        {
-          "label": "Event Box of 24",
-          "price": 18000
-        }
+        { "label": "Plain Cupcakes (Box of 6)", "price": 0 },
+        { "label": "Frosted Vanilla / Chocolate (Box of 6)", "price": 0 },
+        { "label": "Assorted Box of 12", "price": 0 },
+        { "label": "Event Box of 24", "price": 0 }
       ]
     },
     {
-      "id": "prod-chocolate-espresso-cupcakes",
-      "categoryId": "cupcakes",
-      "name": "Dark Chocolate Espresso Cupcakes",
-      "description": "Rich cocoa sponge infused with a hint of roasted coffee, finished with velvety chocolate ganache swirls.",
-      "image": "/images/cupcake-chocolate-espresso.jpg",
+      "id": "prod-doughnuts",
+      "categoryId": "cakes-pastries",
+      "name": "Doughnuts",
+      "description": "Light, pillowy ring doughnuts finished golden with classic sweet glaze or fine sugar dusting.",
+      "image": "/images/doughnuts.jpg",
       "featured": true,
       "visible": true,
       "options": [
-        {
-          "label": "Box of 6",
-          "price": 5500
-        },
-        {
-          "label": "Box of 12",
-          "price": 10500
-        }
+        { "label": "Classic Glazed (Box of 6)", "price": 0 },
+        { "label": "Sugar-Dusted (Box of 6)", "price": 0 },
+        { "label": "Assorted Box of 12", "price": 0 }
       ]
     },
     {
-      "id": "prod-velvet-caramel-cupcakes",
-      "categoryId": "cupcakes",
-      "name": "Red Velvet & Salted Caramel Assortment",
-      "description": "A balanced pairing of velvety crimson sponge with cream cheese frosting and golden caramel drizzle.",
-      "image": "/images/cupcake-caramel-velvet.jpg",
+      "id": "prod-cookies",
+      "categoryId": "cakes-pastries",
+      "name": "Cookies",
+      "description": "Crisp-edged, melt-in-the-mouth golden butter and shortbread cookies baked in classic and cut-out shapes.",
+      "image": "/images/cookies.jpg",
       "featured": false,
       "visible": true,
       "options": [
-        {
-          "label": "Box of 6",
-          "price": 6000
-        },
-        {
-          "label": "Box of 12",
-          "price": 11500
-        }
+        { "label": "Small Treat Box", "price": 0 },
+        { "label": "Medium Sharing Box", "price": 0 },
+        { "label": "Party Gift Box", "price": 0 }
       ]
     },
     {
-      "id": "prod-classic-chinchin",
-      "categoryId": "chin-chin",
-      "name": "Classic Golden Crunchy Chin Chin",
-      "description": "Our signature golden-brown pastry bites—rich, buttery, lightly sweet, and irresistibly crisp to the last bite.",
+      "id": "prod-fish-rolls",
+      "categoryId": "cakes-pastries",
+      "name": "Fish Rolls",
+      "description": "Golden crispy pastry rolls generously stuffed with seasoned, savoury flaked fish filling.",
+      "image": "/images/fish-rolls.jpg",
+      "featured": false,
+      "visible": true,
+      "options": [
+        { "label": "Pack of 6", "price": 0 },
+        { "label": "Pack of 12", "price": 0 },
+        { "label": "Event Tray", "price": 0 }
+      ]
+    },
+    {
+      "id": "prod-meat-pies",
+      "categoryId": "cakes-pastries",
+      "name": "Meat Pies",
+      "description": "Buttery, flaky crimped pastry filled with rich spiced minced beef and tender diced vegetables.",
+      "image": "/images/meat-pies.jpg",
+      "featured": true,
+      "visible": true,
+      "options": [
+        { "label": "Pack of 6", "price": 0 },
+        { "label": "Pack of 12", "price": 0 },
+        { "label": "Event Tray", "price": 0 }
+      ]
+    },
+    {
+      "id": "prod-chin-chin",
+      "categoryId": "small-chops",
+      "name": "Chin Chin",
+      "description": "Our signature golden-brown crunchy chin chin bites—lightly sweet, spiced to perfection, and irresistibly crisp.",
       "image": "/images/chinchin-classic.jpg",
       "featured": true,
       "visible": true,
       "options": [
-        {
-          "label": "250g Pouch",
-          "price": 1500
-        },
-        {
-          "label": "500g Glass Jar",
-          "price": 3500
-        },
-        {
-          "label": "1kg Sharing Pack",
-          "price": 5500
-        }
+        { "label": "Classic Pouch", "price": 0 },
+        { "label": "Spiced Nutmeg Pouch", "price": 0 },
+        { "label": "Glass Jar", "price": 0 },
+        { "label": "1kg Sharing Pack", "price": 0 }
       ]
     },
     {
-      "id": "prod-spiced-chinchin",
-      "categoryId": "chin-chin",
-      "name": "Spiced Nutmeg & Cinnamon Chin Chin",
-      "description": "Warmly aromatic chin chin tossed with freshly grated nutmeg and Ceylon cinnamon in resealable kraft pouches.",
-      "image": "/images/chinchin-spiced.jpg",
+      "id": "prod-samosas",
+      "categoryId": "small-chops",
+      "name": "Samosas",
+      "description": "Crisp golden triangular pastry pockets filled with warmly spiced savoury beef, chicken, or vegetable filling.",
+      "image": "/images/samosas.jpg",
+      "featured": false,
+      "visible": true,
+      "options": [
+        { "label": "Beef Samosas (Pack of 10)", "price": 0 },
+        { "label": "Chicken Samosas (Pack of 10)", "price": 0 },
+        { "label": "Party Platter (24 pcs)", "price": 0 }
+      ]
+    },
+    {
+      "id": "prod-egg-rolls",
+      "categoryId": "small-chops",
+      "name": "Egg Rolls",
+      "description": "Soft, golden-fried dough wrapped around a whole seasoned boiled egg—a hearty classic snack anytime.",
+      "image": "/images/egg-rolls.jpg",
+      "featured": false,
+      "visible": true,
+      "options": [
+        { "label": "Pack of 4", "price": 0 },
+        { "label": "Pack of 8", "price": 0 },
+        { "label": "Event Pack (15 pcs)", "price": 0 }
+      ]
+    },
+    {
+      "id": "prod-puff-puff",
+      "categoryId": "small-chops",
+      "name": "Puff Puff",
+      "description": "Warm, airy, golden-brown puff puff dough balls—soft on the inside with a delicate golden crust.",
+      "image": "/images/puff-puff.jpg",
       "featured": true,
       "visible": true,
       "options": [
-        {
-          "label": "250g Pouch",
-          "price": 1800
-        },
-        {
-          "label": "500g Pouch",
-          "price": 3300
-        },
-        {
-          "label": "1kg Party Pack",
-          "price": 6000
-        }
+        { "label": "Regular Box", "price": 0 },
+        { "label": "Sharing Box", "price": 0 },
+        { "label": "Party Bowl", "price": 0 }
+      ]
+    },
+    {
+      "id": "prod-buns",
+      "categoryId": "small-chops",
+      "name": "Buns",
+      "description": "Crunchy-outside, tender-inside golden fried buns with subtle nutmeg sweetness.",
+      "image": "/images/buns.jpg",
+      "featured": false,
+      "visible": true,
+      "options": [
+        { "label": "Regular Pack", "price": 0 },
+        { "label": "Family Pack", "price": 0 },
+        { "label": "Event Box", "price": 0 }
+      ]
+    },
+    {
+      "id": "prod-shawarma",
+      "categoryId": "other-food",
+      "name": "Shawarma",
+      "description": "Toasted grilled wraps packed with tender marinated chicken or beef, fresh slaw, and creamy house sauce.",
+      "image": "/images/shawarma.jpg",
+      "featured": true,
+      "visible": true,
+      "options": [
+        { "label": "Chicken Shawarma", "price": 0 },
+        { "label": "Beef Shawarma", "price": 0 },
+        { "label": "Mixed Special Wrap", "price": 0 }
+      ]
+    },
+    {
+      "id": "prod-burgers",
+      "categoryId": "other-food",
+      "name": "Burgers",
+      "description": "Juicy seared patties layered with melted cheese, crisp greens, and signature sauce in toasted brioche buns.",
+      "image": "/images/burgers.jpg",
+      "featured": false,
+      "visible": true,
+      "options": [
+        { "label": "Classic Beef Burger", "price": 0 },
+        { "label": "Crispy Chicken Burger", "price": 0 },
+        { "label": "Double Special Burger", "price": 0 }
+      ]
+    },
+    {
+      "id": "prod-parfaits",
+      "categoryId": "other-food",
+      "name": "Parfaits",
+      "description": "Refreshing layered cups of creamy yoghurt, crunchy golden granola, fresh seasonal fruit, and honey drizzle.",
+      "image": "/images/parfaits.jpg",
+      "featured": false,
+      "visible": true,
+      "options": [
+        { "label": "Regular Cup", "price": 0 },
+        { "label": "Large Cup", "price": 0 },
+        { "label": "Duo Pack (2 Cups)", "price": 0 }
+      ]
+    },
+    {
+      "id": "prod-food-trays",
+      "categoryId": "other-food",
+      "name": "Food Trays",
+      "description": "Generous, beautifully arranged trays of small chops, pastries, and savoury bites for events, gifting, and meetings.",
+      "image": "/images/food-trays.jpg",
+      "featured": true,
+      "visible": true,
+      "options": [
+        { "label": "Small Gathering Tray", "price": 0 },
+        { "label": "Medium Party Tray", "price": 0 },
+        { "label": "Deluxe Custom Platter", "price": 0 }
       ]
     }
   ],
